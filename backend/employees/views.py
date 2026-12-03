@@ -4347,7 +4347,7 @@ class AttritionPredictionView(APIView):
         from django.core.cache import cache
         from .ml.attrition_model import train_and_evaluate_attrition_models
         force_refresh = request.query_params.get('refresh', '').lower() == 'true'
-        cache_key = 'prediction_attrition_data'
+        cache_key = 'prediction_attrition_data_v2'
 
         if not force_refresh:
             cached = cache.get(cache_key)
@@ -4372,7 +4372,7 @@ class LeaveDemandPredictionView(APIView):
         from .ml.leave_demand_model import forecast_future_leave_demand
         days = int(request.query_params.get('days', 14))
         force_refresh = request.query_params.get('refresh', '').lower() == 'true'
-        cache_key = f'prediction_leave_demand_{days}'
+        cache_key = f'prediction_leave_demand_v2_{days}'
 
         if not force_refresh:
             cached = cache.get(cache_key)
@@ -4397,7 +4397,7 @@ class WorkforceStaffingRiskView(APIView):
         from .ml.workforce_risk_model import evaluate_workforce_staffing_risk
         days = int(request.query_params.get('days', 14))
         force_refresh = request.query_params.get('refresh', '').lower() == 'true'
-        cache_key = f'prediction_workforce_risk_{days}'
+        cache_key = f'prediction_workforce_risk_v2_{days}'
 
         if not force_refresh:
             cached = cache.get(cache_key)
@@ -4424,7 +4424,7 @@ class PredictionsOverviewView(APIView):
 
         days = int(request.query_params.get('days', 14))
         force_refresh = request.query_params.get('refresh', '').lower() == 'true'
-        cache_key = f'predictions_overview_{days}'
+        cache_key = f'predictions_overview_v2_{days}'
 
         if not force_refresh:
             cached_result = cache.get(cache_key)
